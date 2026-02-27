@@ -1,0 +1,77 @@
+{
+  "last_node_id": 3,
+  "last_link_id": 2,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LavaSRModelLoader",
+      "pos": [50, 200],
+      "size": {"0": 280, "1": 78},
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "LAVASR_MODEL",
+          "links": [1],
+          "slot_index": 0
+        }
+      ],
+      "properties": {"Node name for S&R": "LavaSRModelLoader"},
+      "widgets_values": ["YatharthS/LavaSR", "auto"]
+    },
+    {
+      "id": 2,
+      "type": "LavaSREnhanceFile",
+      "pos": [390, 200],
+      "size": {"0": 300, "1": 178},
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {"name": "model", "type": "LAVASR_MODEL", "link": 1, "slot_index": 0}
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [2],
+          "slot_index": 0
+        }
+      ],
+      "properties": {"Node name for S&R": "LavaSREnhanceFile"},
+      "widgets_values": ["input.wav", true, false, 16000, 0]
+    },
+    {
+      "id": 3,
+      "type": "PreviewAudio",
+      "pos": [750, 200],
+      "size": {"0": 315, "1": 76},
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {"name": "audio", "type": "AUDIO", "link": 2, "slot_index": 0}
+      ],
+      "outputs": [],
+      "properties": {"Node name for S&R": "PreviewAudio"},
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "LAVASR_MODEL"],
+    [2, 2, 0, 3, 0, "AUDIO"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {"scale": 1, "offset": [0, 0]},
+    "info": {
+      "name": "LavaSR Basic Enhance File",
+      "description": "Loads a model and enhances an audio file by path. Edit the audio_file widget in LavaSREnhanceFile to point to your wav. Set input_sr to match your source file's sample rate."
+    }
+  },
+  "version": 0.4
+}
