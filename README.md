@@ -92,6 +92,21 @@ Three ready-to-use workflows are in the `workflows/` folder:
 
 ---
 
+## Troubleshooting
+
+- **`TypeError: MelSpectrogramFeatures.__init__() got an unexpected keyword argument 'f_min'` when the LavaSR Model Loader runs** — the `enhancer_v2/config.yaml` shipped with the model on Hugging Face (`YatharthS/LavaSR`) passes `f_min`, `f_max`, `norm` and `mel_scale` into vocos' `MelSpectrogramFeatures`. The vocos branch LavaSR pins (`langtech-bsc/vocos` @ `matcha`) accepts those four keys, but the published vocos build (PyPI / `main`) accepts only `sample_rate`, `n_fft`, `hop_length`, `n_mels` and `padding` — so if your environment ends up with the published vocos, model loading crashes with exactly this TypeError. The fix reported in issue #1 (thanks @Sheben11): open `config.yaml` in the `enhancer_v2` folder of the downloaded model — in the HF cache that is `~/.cache/huggingface/hub/models--YatharthS--LavaSR/snapshots/<revision>/enhancer_v2/config.yaml`, or your own local model folder if `model_name` points to one — and remove or comment out these 4 lines:
+
+  ```yaml
+  f_min: 0
+  f_max: 8000
+  norm: "slaney"
+  mel_scale: "slaney"
+  ```
+
+  The remaining `init_args` match the published vocos signature exactly. The underlying version-sensitivity is tracked upstream in [ysharma3501/LavaSR#20](https://github.com/ysharma3501/LavaSR/issues/20).
+
+---
+
 ## Credits
 
 - [LavaSR](https://github.com/ysharma3501/LavaSR) by Yatharth Sharma — model, training, and architecture
